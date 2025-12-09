@@ -15,7 +15,7 @@ export async function GET(req) {
     await dbConnect();
 
     const users = await User.find({})
-      .select("rollNumber firstName lastName kiitEmail branch year paymentScreenshot isPaymentSuccessful createdAt")
+      .select("rollNumber firstName lastName kiitEmail branch year paymentScreenshot isPaymentSuccessful createdAt approvedBy approvedAt")
       .sort({ createdAt: -1 })
       .lean();
 
