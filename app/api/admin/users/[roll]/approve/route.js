@@ -14,7 +14,7 @@ export async function PATCH(req, { params }) {
 
     // read admin_token cookie (NextRequest cookie API)
     const token = req?.cookies?.get?.("admin_token")?.value ?? null;
-    const admin = token ? verifyAdminToken(token) : null;
+    const admin = token ? await verifyAdminToken(token) : null;
 
     if (!admin) {
       console.log("approve: unauthorized (no/invalid token)");
@@ -36,7 +36,7 @@ export async function PATCH(req, { params }) {
     }
 
     user.isPaymentSuccessful = true;
-    user.approvedBy = admin?.role || "admin";
+    user.approvedBy = admin?.username || "admin";
     user.approvedAt = new Date();
 
     await user.save();
